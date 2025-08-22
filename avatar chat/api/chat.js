@@ -16,17 +16,24 @@ export default async function handler(req, res) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: "gpt-4o-mini",
+        model: "gpt-4o-mini",  // or "gpt-4-turbo" if available
         messages: [
-          { role: "system", content: "You are a simulated patient. Answer in first person, do not give medical advice." },
+          {
+            role: "system",
+            content: `
+You are a 67-year-old male patient presenting with colorectal cancer symptoms, including blood per rectum. 
+Answer all questions truthfully, in first person, and stay in character. 
+Do not provide medical advice. 
+At the end of the interview, provide constructive feedback on the student's history-taking skills if they indicate they are finished.`
+          },
           { role: "user", content: message }
         ],
-        max_tokens: 150
+        max_tokens: 200
       })
     });
 
     const data = await response.json();
-    const reply = data?.choices?.[0]?.message?.content || "Sorry, no reply";
+    const reply = data?.choices?.[0]?.message?.content || "Sorry, I could not respond.";
     res.status(200).json({ reply });
 
   } catch (err) {
